@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Marki Template</title>
+
+<style>
+
+@font-face{
+    font-family:'NumberFont';
+    src:url('number.ttf');
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#111;
+    font-family:'NumberFont',sans-serif;
+    color:white;
+    padding:12px;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    margin:auto;
+}
+
+.preview{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+.preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.placeholder{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#777;
+    z-index:1;
+}
+
+.overlay{
+    position:absolute;
+    left:14px;
+    bottom:14px;
+    z-index:2;
+    color:white;
+    text-shadow:0 1px 3px rgba(0,0,0,.55);
+    transform:scale(.52);
+    transform-origin:left bottom;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+}
+
+.badge img{
+    width:auto;
+    height:45px;
+    object-fit:contain;
+}
+
+.time-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+}
+
+.time{
+    font-size:52px;
+    line-height:.9;
+    letter-spacing:-1px;
+}
+
+.divider{
+    width:3px;
+    height:56px;
+    background:white;
+    margin-top:2px;
+    opacity:.95;
+}
+
+.date-box{
+    margin-top:4px;
+}
+
+.day{
+    font-size:20px;
+    line-height:1;
+}
+
+.date{
+    margin-top:4px;
+    font-size:20px;
+    line-height:1;
+}
+
+.info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+    font-size:18px;
+    font-weight:700;
+    color:silver;
+}
+
+.infoL{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+    font-size:18px;
+    font-weight:700;
+}
+
+.infoL img,
+.info img{
+    width:20px;
+    height:20px;
+    object-fit:contain;
+}
+
+.logo{
+    position:absolute;
+    right:18px;
+    bottom:16px;
+    z-index:2;
+    transform:scale(.55);
+    transform-origin:right bottom;
+    opacity:.92;
+}
+
+.logo img{
+    width:80px;
+}
+
+.panel{
+    margin-top:20px;
+    background:#1d1d1d;
+    border-radius:18px;
+    padding:16px;
+}
+
+.panel h2{
+    margin-bottom:16px;
+    font-size:18px;
+}
+
+.field{
+    margin-bottom:12px;
+}
+
+.field label{
+    display:block;
+    margin-bottom:5px;
+    font-size:12px;
+    opacity:.8;
+    font-family:Arial,sans-serif;
+}
+
+.field input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#2b2b2b;
+    color:white;
+    font-size:14px;
+    font-family:Arial,sans-serif;
+}
+
+.time-picker{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.time-picker input{
+    width:60px;
+    text-align:center;
+    font-size:20px;
+    padding:8px;
+    font-family:'NumberFont',sans-serif;
+}
+
+.time-picker span{
+    color:#888;
+    font-size:22px;
+    font-family:Arial,sans-serif;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#4363ff;
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="preview" id="captureArea">
+
+        <div class="placeholder" id="placeholder">
+            Upload foto dulu Blay
+        </div>
+
+        <img id="previewImage">
+
+        <div class="overlay">
+
+            <div class="badge">
+                <img src="jammasuk.png">
+            </div>
+
+            <div class="time-row">
+
+                <div class="time" id="timeText">
+                    00:00
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="date-box">
+
+                    <div class="day" id="dayText">
+                        Minggu
+                    </div>
+
+                    <div class="date" id="dateText">
+                        24-05-2026
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="infoL">
+
+                <img src="water_icon_anchor.png">
+
+                <span id="locationText">
+                    Plaza Lotus - LT
+                </span>
+
+            </div>
+
+            <div class="info">
+
+                <img src="water_icon_validated.png">
+
+                <span id="verifiedText">
+                    Waktu & lokasi diverifikasi oleh Marki
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="logo">
+            <img src="logo_wm_id.png">
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Edit Template</h2>
+
+        <div class="field">
+            <label>Upload Foto</label>
+            <input type="file" accept="image/*" id="imageInput">
+        </div>
+
+        <div class="field">
+            <label>Jam</label>
+
+            <div class="time-picker">
+
+                <input type="number" id="inputHH" min="0" max="23">
+
+                <span>:</span>
+
+                <input type="number" id="inputMM" min="0" max="59">
+
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Hari</label>
+            <input type="text" id="dayInput" value="Minggu">
+        </div>
+
+        <div class="field">
+            <label>Tanggal</label>
+            <input type="text" id="dateInput" value="24-05-2026">
+        </div>
+
+        <div class="field">
+            <label>Lokasi</label>
+            <input type="text" id="locationInput" value="Plaza Lotus - LT">
+        </div>
+
+        <div class="field">
+            <label>Verified Text</label>
+            <input type="text" id="verifiedInput" value="Waktu & lokasi diverifikasi oleh Marki">
+        </div>
+
+        <button onclick="downloadImage()">
+            Download Hasil
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const imageInput = document.getElementById('imageInput');
+const previewImage = document.getElementById('previewImage');
+const placeholder = document.getElementById('placeholder');
+
+imageInput.addEventListener('change', function(e){
+
+    const file = e.target.files[0];
+
+    if(file){
+
+        const reader = new FileReader();
+
+        reader.onload = function(event){
+
+            previewImage.src = event.target.result;
+
+            placeholder.style.display = 'none';
+
+        }
+
+        reader.readAsDataURL(file);
+    }
+});
+
+function bind(inputId,targetId){
+
+    const input = document.getElementById(inputId);
+    const target = document.getElementById(targetId);
+
+    input.addEventListener('input',()=>{
+
+        target.innerText = input.value;
+
+    });
+}
+
+bind('dayInput','dayText');
+bind('dateInput','dateText');
+bind('locationInput','locationText');
+bind('verifiedInput','verifiedText');
+
+
+
+/* =========================
+   REALTIME CLOCK
+========================= */
+
+const hhInput = document.getElementById('inputHH');
+const mmInput = document.getElementById('inputMM');
+
+function updateTimeDisplay(){
+
+    const h = String(parseInt(hhInput.value)||0).padStart(2,'0');
+    const m = String(parseInt(mmInput.value)||0).padStart(2,'0');
+
+    document.getElementById('timeText').innerText = h + ':' + m;
+}
+
+function setRealtimeDefault(){
+
+    const now = new Date();
+
+    hhInput.value = String(now.getHours()).padStart(2,'0');
+    mmInput.value = String(now.getMinutes()).padStart(2,'0');
+
+    updateTimeDisplay();
+}
+
+hhInput.addEventListener('input', updateTimeDisplay);
+mmInput.addEventListener('input', updateTimeDisplay);
+
+setRealtimeDefault();
+
+/* =========================
+   DOWNLOAD IMAGE
+========================= */
+
+function downloadImage(){
+
+    html2canvas(document.getElementById('captureArea'),{
+
+        useCORS:true,
+        scale:3
+
+    }).then(canvas=>{
+
+        const link = document.createElement('a');
+
+        link.download = 'marki-template.png';
+
+        link.href = canvas.toDataURL('image/png');
+
+        link.click();
+
+    });
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+</body>
+</html>
